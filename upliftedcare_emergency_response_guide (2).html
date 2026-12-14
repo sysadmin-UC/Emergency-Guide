@@ -152,6 +152,55 @@
                     '11. During daylight hours, use reflective safety triangles to set your Safety Zone Perimeter. Deploy flares as dusk falls or on cloudy days.',
                     '12. If broken down alone or in dangerous area, wait inside car with doors locked. Be VERY cautious if approached by strangers; do not accept rides from strangers.'
                 ]
+            },
+            {
+                id: 'winter-prep-kit',
+                title: 'Winter Prep Kit',
+                category: 'Winter Readiness',
+                icon: 'snowflake',
+                color: 'bg-cyan-600',
+                badge: '15 Items',
+                summary: 'Essential cold-weather and stranded-vehicle kit items with quick-reference icons.',
+                kitItems: [
+                    { name: 'Ice Scraper', icon: 'snowflake' },
+                    { name: 'phone charger', icon: 'battery-charging' },
+                    { name: 'flashlight and batteries', icon: 'flashlight' },
+                    { name: 'jumper cables', icon: 'zap' },
+                    { name: 'blanket', icon: 'layers' },
+                    { name: 'spare clothing', icon: 'shirt' },
+                    { name: 'spare shoes', icon: 'footprints' },
+                    { name: 'spare meds', icon: 'pill' },
+                    { name: 'non-perishable food (48hrs)', icon: 'utensils' },
+                    { name: 'First-aid Kit', icon: 'briefcase-medical' },
+                    { name: 'container of kitty litter', icon: 'package' },
+                    { name: 'snow shovel', icon: 'shovel' },
+                    { name: 'glow sticks (x3)', icon: 'sparkles' },
+                    { name: 'bottle of 90% rubbing alcohol', icon: 'flask-conical' },
+                    { name: 'alcohol stove', icon: 'flame' }
+                   
+                    
+                    
+
+                ],
+                steps: [
+                    '1. The items are listed in relative order of importance. Pack as many items as space allows.',
+                    '2. Try to find the most compact version of each item to efficiently use space.',
+                    '3. Remember to keep at least 1/2 tank of gas at all times.',
+                    '4. Carry the appropriate cables and power banks to maintain your communication devices.',
+                    '5. Store your batteries outside of devices until they are needed. Place small bits of tape over the ends of the batteries to keep them from accidentally discharging while in storage.',
+		    '6. Keep your jumper cables accessible. They will do no good if they are frozen inside of your trunk. Know how to use your jumper cables.',
+                    '7. Keep a spare set of clothes (T-shirt, socks, underwear, sweat pants) rolled inside of a wool blanket. ',
+                    '8. Keep a spare pair of shoes. In case you get your primary pair wet or if you need to walk for help, you will be glad to have something other than those dress shoes to walk in.',
+		    '9. If you are on vital or time sensitive medications, keep a small container of spares in the kit.',
+                    '10. Non-perishable, high calorie foods (peanut-butter, granola bars, etc.) may come in handy if you are stranded for any length of time. Plan on stocking enough to minimally sustain up to four people for 12 to 48 hours.',
+		    '11. A small shovel and a little kitty litter for traction may be the difference between you being stranded for 12 hours or getting back on the road to a warm living room.',
+                    '12. Keep some heavy duty glow sticks in the kit. These can be used to hang on the outside of your car to signal to other drivers where you are in the dark.',
+		    '13. The rubbing alcohol will not freeze while stored in your car during the Winter months. Used with an alcohol stove or a make-shift metal container, you have a small flame that you could use for heat or to melt/boil snow to stay hydrated. You may also want to add a small, single-walled metal coffee cup to your kit as well. This will make the perfect vessel if you need to boil or heat items over the stove.',
+                    '14 Try to keep all of these items together inside of a water proof container. Keep this kit in a safe place and set a reminder to put it in your car before the weather turns cold.',
+                    '15. Remember to use extras or items that you will not miss to fill out your kit and do not use the items in the kit for any other purpose than what they were intended for. The kit only helps if the items you need are in the kit when you need them.',
+                    '16. DO NOT store items that may freeze or explode when frozen. You may be tempted to pack a few water bottles, resist the urge. Instead, be prepared to find an alternate source for hydration. PRO TIP: A few stored powdered drink packets may make the snow water taste a bit better.',
+                    '17. DO NOT over pack. We all want to be prepared, but fight the urge to place everything you can think of in the kit. If it is too large to store or too difficult to find items, you are less likely to keep it in the vehicle with you. '
+                                   ]
             }
         ];
 
@@ -548,6 +597,18 @@
                                         <span>←</span>
                                         <span className="bg-red-900/60 border border-red-700 text-red-200 px-1.5 py-0.5 rounded">Your Auto</span>
                                     </div>
+                                </div>
+                            </div>
+                        )}
+                        {task.id === 'winter-prep-kit' && task.kitItems && (
+                            <div className="bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs">
+                                <div className="grid grid-cols-1 gap-2">
+                                    {task.kitItems.map((item, idx) => (
+                                        <div key={idx} className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 flex items-center gap-2.5 text-slate-200">
+                                            <i data-lucide={item.icon} className="w-4 h-4 text-cyan-400 shrink-0"></i>
+                                            <span className="font-medium">{item.name}</span>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         )}
